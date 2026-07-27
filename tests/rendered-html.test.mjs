@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+async function render(pathname = "/") {
+  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
+  const { default: worker } = await import(workerUrl.href);
+
+  return worker.fetch(
+    new Request(`http://localhost${pathname}`, {
+      headers: { accept: "text/html", host: "localhost" },
+    }),
+    {
+      ASSETS: {
+        fetch: async () => new Response("Not found", { status: 404 }),
+      },
+    },
+    {
+      waitUntil() {},
+      passThroughOnException() {},
+    },
+  );
+}
+
+test("server-renders the FEITELI homepage", async () => {
+  const response = await render("/");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+
+  const html = await response.text();
+  assert.match(html, /FEITELI/);
+  assert.match(html, /Built for the/);
+  assert.match(html, /free-weight floor/i);
+  assert.match(html, /Request a quotation/);
+  assert.match(html, /Commercial Free Weights &amp; Gym Accessories/);
+  assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
+  assert.doesNotMatch(
+    html,
+    /Technogym|Precor|Life Fitness|Hammer Strength|Les Mills|Captain America/i,
+  );
+});
+
+test("server-renders the product range", async () => {
+  const response = await render("/products");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /Colour Ten-Side Dumbbells/);
+  assert.match(html, /Rubber Grip Plates/);
+  assert.match(html, /Olympic Training Bar/);
+  assert.match(html, /Private-label policy/);
+});

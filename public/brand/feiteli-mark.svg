@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">FEITELI icon</title>
+  <desc id="description">A dynamic F formed by navy and orange weight-plate arcs</desc>
+  <defs>
+    <mask id="icon-f-cut">
+      <rect width="128" height="128" fill="#fff"/>
+      <path d="M44 32h60L94 49H62l-5 13h25L72 79H51l-11 29H19l27-59H34Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#icon-f-cut)">
+    <ellipse cx="64" cy="64" rx="56" ry="50" fill="#10284b"/>
+    <path fill="#f47a21" d="M117 34c11 23 2 51-23 70-21 16-51 18-71 7 20 2 38-4 53-14 24-16 36-37 28-54Z"/>
+  </g>
+</svg>
