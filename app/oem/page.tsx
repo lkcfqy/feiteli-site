@@ -6,13 +6,13 @@ import { SectionHeading } from "../components/SectionHeading";
 export const metadata: Metadata = {
   title: "OEM & Order Process",
   description:
-    "Configure FEITELI free weights with authorised logos, colour, finish, weight markings, packaging and export order coordination.",
+    "Configure FEITELI free weights with custom logos, colour, finish, weight markings, packaging and export order coordination.",
 };
 
 const customOptions = [
   {
     title: "Branding",
-    copy: "Buyer-owned or authorised logo, end-cap artwork, raised lettering and weight markings.",
+    copy: "Custom logo, end-cap artwork, raised lettering and weight markings.",
   },
   {
     title: "Material",
@@ -40,7 +40,7 @@ const orderFlow = [
   ["01", "Send the brief", "Market, product, quantity, target price level and delivery destination."],
   ["02", "Confirm the configuration", "Weight range, material, finish, dimensions, logo and packing."],
   ["03", "Review the quotation", "Unit basis, MOQ, trade term, lead time and payment are stated clearly."],
-  ["04", "Approve artwork or sample", "Authorised branding and critical details are signed off before production."],
+  ["04", "Approve artwork or sample", "Custom artwork and critical details are signed off before production."],
   ["05", "Production follow-up", "Progress, agreed checks and packing confirmation are coordinated through one contact."],
   ["06", "Shipment handover", "Loading and export documents follow the confirmed trade arrangement."],
 ];
@@ -116,14 +116,13 @@ export default function OemPage() {
       <section className="section rights-section">
         <div className="site-shell rights-grid">
           <div>
-            <p className="eyebrow">03 / BRAND RIGHTS</p>
-            <h2>Private label should protect the buyer and the supplier.</h2>
+            <p className="eyebrow">03 / CUSTOM ARTWORK</p>
+            <h2>Confirm the artwork before production.</h2>
           </div>
           <div>
             <p>
-              FEITELI accepts artwork only when the buyer owns the trademark or
-              is authorised to use it. Third-party brand marks are not offered
-              for public sale.
+              Custom logos, colours and weight markings are available. Final
+              artwork and specifications are confirmed before production.
             </p>
             <p>
               For new artwork, the logo position, colour, spelling and weight

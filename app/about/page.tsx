@@ -21,8 +21,8 @@ const principles = [
   },
   {
     number: "03",
-    title: "Authorised branding",
-    copy: "OEM artwork must be buyer-owned or authorised, with the final version approved before production.",
+    title: "Customisation confirmation",
+    copy: "Custom logos, colours and weight markings are confirmed before production.",
   },
   {
     number: "04",

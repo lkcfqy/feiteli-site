@@ -165,7 +165,7 @@ export default function Home() {
             />
             <ul className="check-list">
               <li>Weight and finish confirmation before quotation</li>
-              <li>Logo artwork approval for authorised private labels</li>
+              <li>Logo artwork confirmation before production</li>
               <li>Carton, pallet or wooden-case packing by product</li>
               <li>Mixed-order planning subject to product compatibility</li>
               <li>Photo confirmation before loading when agreed</li>

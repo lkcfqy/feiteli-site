@@ -114,3 +114,30 @@ test("all rendered WhatsApp links point to Lucy", async () => {
     assert.match(html, /Hello%20Lucy/);
   }
 });
+
+test("server-renders neutral custom artwork messaging", async () => {
+  const oemResponse = await render("/oem");
+  assert.equal(oemResponse.status, 200);
+
+  const oemHtml = await oemResponse.text();
+  assert.match(oemHtml, /CUSTOM ARTWORK/);
+  assert.match(oemHtml, /Confirm the artwork before production/);
+  assert.match(
+    oemHtml,
+    /Custom logos, colours and weight markings are available/,
+  );
+  assert.match(
+    oemHtml,
+    /Final artwork and specifications are confirmed before production/,
+  );
+  assert.doesNotMatch(
+    oemHtml,
+    /authorised|authorized|trademark|third-party brand|buyer-owned|BRAND RIGHTS/i,
+  );
+
+  const aboutResponse = await render("/about");
+  assert.equal(aboutResponse.status, 200);
+  const aboutHtml = await aboutResponse.text();
+  assert.match(aboutHtml, /Customisation confirmation/);
+  assert.doesNotMatch(aboutHtml, /authorised|authorized|buyer-owned/i);
+});
