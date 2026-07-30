@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { CtaBand } from "../components/CtaBand";
 import { ProductExplorer } from "../components/ProductExplorer";
+import { products } from "../data/products";
 
 export const metadata: Metadata = {
-  title: "Product Range",
+  title: "Complete Product Catalogue",
   description:
-    "Browse FEITELI dumbbells, plates, kettlebells, fixed barbells, benches, racks, Olympic bars and compact cardio options.",
+    "Browse all current FEITELI dumbbells, plates, kettlebells, fixed barbells, benches, racks, Olympic bars and compact cardio products.",
 };
 
 export default function ProductsPage() {
@@ -14,28 +15,29 @@ export default function ProductsPage() {
       <section className="page-hero page-hero-products">
         <div className="site-shell page-hero-grid">
           <div>
-            <p className="eyebrow">FEITELI / PRODUCT RANGE</p>
-            <h1>A focused range for commercial free-weight floors.</h1>
+            <p className="eyebrow">FEITELI / COMPLETE PRODUCT CATALOGUE</p>
+            <h1>The full current range, in one place.</h1>
             <p>
-              Browse the core configurations, then send the target weight
-              range, finish, logo, packing and quantity for a project-specific
-              quotation.
+              Search all {products.length} products currently offered through
+              FEITELI, then send the catalogue number, quantity, finish, logo
+              and destination for a project-specific quotation.
             </p>
           </div>
           <div className="page-hero-card">
-            <span>AVAILABLE FINISHES</span>
-            <p>Rubber · TPU · PEV · PVC · CPU · Painted · Electroplated</p>
+            <span>CURRENT CATALOGUE</span>
+            <p>{products.length} products across seven buying categories</p>
           </div>
         </div>
       </section>
       <section className="section products-page-section">
         <div className="site-shell">
           <div className="product-disclaimer">
-            <strong>Private-label policy</strong>
+            <strong>Factory catalogue note</strong>
             <p>
-              Product photos illustrate available styles. Only buyer-owned or
-              authorised trademarks are accepted; final artwork and
-              specifications are confirmed before production.
+              Product photos and names reflect current factory moulds and
+              available configurations. Final marking, logo, material, weight
+              range, packing and commercial terms are confirmed in the
+              quotation.
             </p>
           </div>
           <ProductExplorer />

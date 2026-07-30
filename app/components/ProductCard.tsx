@@ -13,6 +13,9 @@ export function ProductCard({
       <div className="product-image-wrap">
         <img src={product.image} alt={product.name} loading="lazy" />
         <span className="product-category">{product.category}</span>
+        <span className="product-number">
+          No. {product.catalogNumber}
+        </span>
       </div>
       <div className="product-card-body">
         <h3>{product.name}</h3>
@@ -22,7 +25,7 @@ export function ProductCard({
             <dd>{product.range}</dd>
           </div>
           <div>
-            <dt>Finish</dt>
+            <dt>Material</dt>
             <dd>{product.materials}</dd>
           </div>
         </dl>

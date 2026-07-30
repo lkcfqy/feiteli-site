@@ -45,8 +45,13 @@ test("server-renders the product range", async () => {
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /Colour Ten-Side Dumbbells/);
-  assert.match(html, /Rubber Grip Plates/);
-  assert.match(html, /Olympic Training Bar/);
-  assert.match(html, /Private-label policy/);
+  assert.match(html, /Rubber Dumbbell/);
+  assert.match(html, /Captain America TPU Dumbbell/);
+  assert.match(html, /Technogym Barbell Plate/);
+  assert.match(html, /Les Mills Barbell Set/);
+  assert.match(html, /Indoor Bike/);
+  assert.match(html, /Factory catalogue note/);
+  assert.match(html, /<strong>67<\/strong>/);
+  assert.match(html, /current products/);
+  assert.equal((html.match(/Request this product/g) ?? []).length, 67);
 });
