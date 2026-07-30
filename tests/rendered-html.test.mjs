@@ -33,6 +33,10 @@ test("server-renders the FEITELI homepage", async () => {
   assert.match(html, /free-weight floor/i);
   assert.match(html, /Request a quotation/);
   assert.match(html, /Commercial Free Weights &amp; Gym Accessories/);
+  assert.match(html, /Kevin LI/);
+  assert.match(html, /lkcfqy@gmail\.com/);
+  assert.match(html, /wa\.me\/821039157350/);
+  assert.doesNotMatch(html, /Lucy Fu|WhatsApp Lucy/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
   assert.doesNotMatch(
     html,
@@ -54,4 +58,19 @@ test("server-renders the product range", async () => {
   assert.match(html, /<strong>67<\/strong>/);
   assert.match(html, /current products/);
   assert.equal((html.match(/Request this product/g) ?? []).length, 67);
+});
+
+test("server-renders Kevin's contact details without QR codes", async () => {
+  const response = await render("/contact");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /Kevin LI/);
+  assert.match(html, /\+8201039157350/);
+  assert.match(html, /lkcfqy@gmail\.com/);
+  assert.match(html, /wa\.me\/821039157350/);
+  assert.doesNotMatch(
+    html,
+    /Lucy|TikTok|QR code|images\/contact|Scan to chat|Scan with/i,
+  );
 });

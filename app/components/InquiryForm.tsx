@@ -32,7 +32,7 @@ export function InquiryForm() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const lines = [
-      "Hello Lucy, I would like a FEITELI quotation.",
+      "Hello Kevin, I would like a FEITELI quotation.",
       "",
       `Name: ${form.name}`,
       `Company: ${form.company || "Not provided"}`,

@@ -61,7 +61,7 @@ export default function Home() {
               <a
                 className="button button-accent"
                 href={whatsappHref(
-                  "Hello Lucy, I would like a quotation for FEITELI free weights.",
+                  "Hello Kevin, I would like a quotation for FEITELI free weights.",
                 )}
                 target="_blank"
                 rel="noreferrer"
@@ -218,7 +218,7 @@ export default function Home() {
             </p>
             <p>
               <strong>One export contact</strong>
-              Work directly with Lucy for quotation follow-up and order
+              Work directly with Kevin for quotation follow-up and order
               coordination.
             </p>
           </div>

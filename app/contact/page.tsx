@@ -18,7 +18,7 @@ export default function ContactPage() {
             <h1>Start with the market, product and quantity.</h1>
             <p>
               Share your destination market, product range, estimated quantity
-              and custom requirements. Lucy will follow up on WhatsApp or
+              and custom requirements. Kevin will follow up on WhatsApp or
               email.
             </p>
           </div>
@@ -41,24 +41,6 @@ export default function ContactPage() {
         <div className="site-shell contact-grid">
           <InquiryForm />
           <aside className="contact-side">
-            <div className="contact-card">
-              <p className="eyebrow">WHATSAPP</p>
-              <img
-                src="/images/contact/whatsapp-qr.webp"
-                alt="FEITELI WhatsApp QR code"
-              />
-              <strong>Scan to chat with Lucy</strong>
-              <span>{contact.whatsappDisplay}</span>
-            </div>
-            <div className="contact-card contact-card-secondary">
-              <p className="eyebrow">TIKTOK</p>
-              <img
-                src="/images/contact/tiktok-qr.webp"
-                alt="FEITELI TikTok QR code"
-              />
-              <strong>Follow product updates</strong>
-              <span>Scan with the TikTok app</span>
-            </div>
             <div className="rfq-checklist">
               <h2>A faster quote includes:</h2>
               <ul>

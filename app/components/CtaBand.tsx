@@ -13,12 +13,12 @@ export function CtaBand() {
           <a
             className="button button-accent"
             href={whatsappHref(
-              "Hello Lucy, I would like to discuss a FEITELI order.",
+              "Hello Kevin, I would like to discuss a FEITELI order.",
             )}
             target="_blank"
             rel="noreferrer"
           >
-            WhatsApp Lucy
+            WhatsApp Kevin
           </a>
           <Link className="button button-ghost-light" href="/contact">
             Send an RFQ

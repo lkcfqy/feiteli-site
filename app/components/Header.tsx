@@ -31,7 +31,7 @@ export function Header() {
           <a
             className="button button-small button-dark header-quote"
             href={whatsappHref(
-              "Hello Lucy, I would like to request a FEITELI product quotation.",
+              "Hello Kevin, I would like to request a FEITELI product quotation.",
             )}
             target="_blank"
             rel="noreferrer"
@@ -48,12 +48,12 @@ export function Header() {
               ))}
               <a
                 href={whatsappHref(
-                  "Hello Lucy, I would like to request a FEITELI product quotation.",
+                  "Hello Kevin, I would like to request a FEITELI product quotation.",
                 )}
                 target="_blank"
                 rel="noreferrer"
               >
-                WhatsApp Lucy
+                WhatsApp Kevin
               </a>
             </nav>
           </details>

@@ -5,7 +5,7 @@ export function WhatsAppFloat() {
     <a
       className="whatsapp-float"
       href={whatsappHref(
-        "Hello Lucy, I am interested in FEITELI fitness equipment.",
+        "Hello Kevin, I am interested in FEITELI fitness equipment.",
       )}
       target="_blank"
       rel="noreferrer"

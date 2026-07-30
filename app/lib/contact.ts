@@ -1,8 +1,8 @@
 export const contact = {
-  name: "Lucy Fu",
-  whatsappDisplay: "+86 198 1974 1283",
-  whatsappNumber: "8619819741283",
-  email: "2285424600@qq.com",
+  name: "Kevin LI",
+  whatsappDisplay: "+8201039157350",
+  whatsappNumber: "821039157350",
+  email: "lkcfqy@gmail.com",
   location: "Ningjin, Shandong, China",
 };
 
