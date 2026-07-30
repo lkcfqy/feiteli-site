@@ -1,58 +1,33 @@
 import type { Metadata } from "next";
-import { InquiryForm } from "../components/InquiryForm";
-import { contact, whatsappHref } from "../lib/contact";
+import { whatsappHref } from "../lib/contact";
 
 export const metadata: Metadata = {
-  title: "Contact & RFQ",
+  title: "Contact on WhatsApp",
   description:
-    "Contact FEITELI for commercial free-weight quotations, OEM requirements and mixed-order planning.",
+    "Contact Kevin at FEITELI on WhatsApp for product quotations, OEM requirements and mixed-order planning.",
 };
 
 export default function ContactPage() {
   return (
     <main>
-      <section className="page-hero contact-hero">
-        <div className="site-shell page-hero-grid">
-          <div>
-            <p className="eyebrow">CONTACT / REQUEST FOR QUOTATION</p>
-            <h1>Start with the market, product and quantity.</h1>
-            <p>
-              Share your destination market, product range, estimated quantity
-              and custom requirements. Kevin will follow up on WhatsApp or
-              email.
-            </p>
-          </div>
-          <div className="contact-direct">
-            <span>DIRECT CONTACT</span>
-            <strong>{contact.name}</strong>
-            <a
-              href={whatsappHref()}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {contact.whatsappDisplay}
-            </a>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          </div>
-        </div>
-      </section>
-
-      <section className="section contact-section">
-        <div className="site-shell contact-grid">
-          <InquiryForm />
-          <aside className="contact-side">
-            <div className="rfq-checklist">
-              <h2>A faster quote includes:</h2>
-              <ul>
-                <li>Destination country and port</li>
-                <li>Product name or reference photo</li>
-                <li>Weight range and material</li>
-                <li>Estimated quantity</li>
-                <li>Logo and packing requirements</li>
-                <li>Preferred trade term</li>
-              </ul>
-            </div>
-          </aside>
+      <section className="page-hero contact-hero contact-simple">
+        <div className="site-shell contact-simple-inner">
+          <p className="eyebrow">CONTACT / WHATSAPP</p>
+          <h1>Tell Kevin what you need.</h1>
+          <p>
+            Send the product, quantity and destination market. Kevin will
+            follow up directly with available options and quotation details.
+          </p>
+          <a
+            className="button button-accent contact-whatsapp-button"
+            href={whatsappHref(
+              "Hello Kevin, I would like to discuss a FEITELI product quotation.",
+            )}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Chat with Kevin on WhatsApp
+          </a>
         </div>
       </section>
     </main>

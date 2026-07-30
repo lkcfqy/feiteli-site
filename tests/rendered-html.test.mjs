@@ -60,7 +60,7 @@ test("server-renders the product range", async () => {
   assert.equal((html.match(/Request this product/g) ?? []).length, 67);
 });
 
-test("server-renders Kevin's contact details without QR codes", async () => {
+test("server-renders a single WhatsApp contact call to action", async () => {
   const response = await render("/contact");
   assert.equal(response.status, 200);
 
@@ -69,8 +69,10 @@ test("server-renders Kevin's contact details without QR codes", async () => {
   assert.match(html, /\+8201039157350/);
   assert.match(html, /lkcfqy@gmail\.com/);
   assert.match(html, /wa\.me\/821039157350/);
+  assert.match(html, /Chat with Kevin on WhatsApp/);
+  assert.match(html, /CONTACT \/ WHATSAPP/);
   assert.doesNotMatch(
     html,
-    /Lucy|TikTok|QR code|images\/contact|Scan to chat|Scan with/i,
+    /DIRECT CONTACT|FAST RFQ|Tell us what you need|A faster quote includes|<form\b|<input\b|<select\b|<textarea\b|Lucy|TikTok|QR code|images\/contact/i,
   );
 });

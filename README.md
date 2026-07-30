@@ -41,7 +41,7 @@ npm run deploy:dry
 - FEITELI Logo：`public/brand/`
 - 图片：`public/images/`
 
-询盘表单不会保存客户数据。客户填写后点击按钮，网站会生成结构化内容并打开 WhatsApp，由客户确认后发送。
+Contact 页面使用一个 WhatsApp 按钮直接打开与 Kevin 的对话，不在网站内收集或保存客户数据。
 
 ## 上传 GitHub
 
