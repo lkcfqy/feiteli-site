@@ -60,9 +60,7 @@ export default function Home() {
             <div className="hero-actions">
               <a
                 className="button button-accent"
-                href={whatsappHref(
-                  "Hello Kevin, I would like a quotation for FEITELI free weights.",
-                )}
+                href={whatsappHref()}
                 target="_blank"
                 rel="noreferrer"
               >

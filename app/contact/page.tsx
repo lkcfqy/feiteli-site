@@ -20,9 +20,7 @@ export default function ContactPage() {
           </p>
           <a
             className="button button-accent contact-whatsapp-button"
-            href={whatsappHref(
-              "Hello Kevin, I would like to discuss a FEITELI product quotation.",
-            )}
+            href={whatsappHref()}
             target="_blank"
             rel="noreferrer"
           >

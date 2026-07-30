@@ -12,9 +12,7 @@ export function CtaBand() {
         <div className="cta-actions">
           <a
             className="button button-accent"
-            href={whatsappHref(
-              "Hello Kevin, I would like to discuss a FEITELI order.",
-            )}
+            href={whatsappHref()}
             target="_blank"
             rel="noreferrer"
           >

@@ -6,7 +6,10 @@ export const contact = {
   location: "Ningjin, Shandong, China",
 };
 
-export function whatsappHref(message?: string) {
+export const whatsappIntroMessage =
+  "Hello Kevin, I would like to request a quotation for FEITELI fitness equipment. Please share your current catalogue, product specifications, MOQ, pricing, and delivery options.";
+
+export function whatsappHref(message = whatsappIntroMessage) {
   const base = `https://wa.me/${contact.whatsappNumber}`;
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+  return `${base}?text=${encodeURIComponent(message)}`;
 }
