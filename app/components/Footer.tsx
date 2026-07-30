@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Brand } from "./Brand";
-import { contact, whatsappHref } from "../lib/contact";
+import { contacts, whatsappHref } from "../lib/contact";
 
 export function Footer() {
   return (
@@ -24,12 +24,29 @@ export function Footer() {
         </div>
         <div>
           <p className="footer-heading">Contact</p>
-          <div className="footer-links">
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            <a href={whatsappHref()} target="_blank" rel="noreferrer">
-              WhatsApp {contact.whatsappDisplay}
-            </a>
-            <span>{contact.location}</span>
+          <div className="footer-contact-list">
+            <div className="footer-contact-person">
+              <span className="footer-contact-role">
+                {contacts.lucy.role}
+              </span>
+              <strong>{contacts.lucy.name}</strong>
+              <a href={whatsappHref()} target="_blank" rel="noreferrer">
+                WhatsApp {contacts.lucy.whatsappDisplay}
+              </a>
+              <a href={`mailto:${contacts.lucy.email}`}>
+                Email {contacts.lucy.email}
+              </a>
+            </div>
+            <div className="footer-contact-person">
+              <span className="footer-contact-role">
+                {contacts.kevin.role}
+              </span>
+              <strong>{contacts.kevin.name}</strong>
+              <span>WhatsApp {contacts.kevin.whatsappDisplay}</span>
+              <a href={`mailto:${contacts.kevin.email}`}>
+                Email {contacts.kevin.email}
+              </a>
+            </div>
           </div>
         </div>
       </div>

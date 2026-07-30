@@ -216,7 +216,7 @@ export default function Home() {
             </p>
             <p>
               <strong>One export contact</strong>
-              Work directly with Kevin for quotation follow-up and order
+              Work directly with Lucy for quotation follow-up and order
               coordination.
             </p>
           </div>

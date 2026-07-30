@@ -33,8 +33,16 @@ test("server-renders the FEITELI homepage", async () => {
   assert.match(html, /free-weight floor/i);
   assert.match(html, /Request a quotation/);
   assert.match(html, /Commercial Free Weights &amp; Gym Accessories/);
+  assert.match(html, /General Manager/);
+  assert.match(html, /Lucy FU/);
+  assert.match(html, /\+8619819741283/);
+  assert.match(html, /lucyfu451@gmail\.com/);
+  assert.match(html, /Assistant/);
+  assert.match(html, /Kevin LI/);
+  assert.match(html, /\+8201039157350/);
   assert.match(html, /lkcfqy@gmail\.com/);
-  assert.match(html, /wa\.me\/821039157350/);
+  assert.match(html, /wa\.me\/8619819741283/);
+  assert.doesNotMatch(html, /href="https:\/\/wa\.me\/821039157350/);
   assert.match(
     html,
     /Please%20share%20your%20current%20catalogue%2C%20product%20specifications%2C%20MOQ%2C%20pricing%2C%20and%20delivery%20options/,
@@ -43,10 +51,7 @@ test("server-renders the FEITELI homepage", async () => {
     html,
     /I%20am%20interested%20in%20FEITELI|discuss%20a%20FEITELI%20order|quotation%20for%20FEITELI%20free%20weights/,
   );
-  assert.doesNotMatch(
-    html,
-    /Kevin LI|WhatsApp Kevin|Send an RFQ|Lucy Fu|WhatsApp Lucy/i,
-  );
+  assert.doesNotMatch(html, /WhatsApp Kevin|Send an RFQ|WhatsApp Lucy/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
   assert.doesNotMatch(
     html,
@@ -75,17 +80,37 @@ test("server-renders a single WhatsApp contact call to action", async () => {
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /\+8201039157350/);
-  assert.match(html, /lkcfqy@gmail\.com/);
-  assert.match(html, /wa\.me\/821039157350/);
+  assert.match(html, /wa\.me\/8619819741283/);
+  assert.doesNotMatch(html, /href="https:\/\/wa\.me\/821039157350/);
   assert.match(
     html,
     /Please%20share%20your%20current%20catalogue%2C%20product%20specifications%2C%20MOQ%2C%20pricing%2C%20and%20delivery%20options/,
   );
-  assert.match(html, /Chat with Kevin on WhatsApp/);
+  assert.match(html, /Tell Lucy what you need/);
+  assert.match(html, /Chat with Lucy on WhatsApp/);
   assert.match(html, /CONTACT \/ WHATSAPP/);
   assert.doesNotMatch(
     html,
-    /DIRECT CONTACT|FAST RFQ|Tell us what you need|A faster quote includes|<form\b|<input\b|<select\b|<textarea\b|Lucy|TikTok|QR code|images\/contact/i,
+    /DIRECT CONTACT|FAST RFQ|Tell us what you need|A faster quote includes|<form\b|<input\b|<select\b|<textarea\b|TikTok|QR code|images\/contact/i,
   );
+});
+
+test("all rendered WhatsApp links point to Lucy", async () => {
+  for (const pathname of ["/", "/products", "/oem", "/about", "/contact"]) {
+    const response = await render(pathname);
+    assert.equal(response.status, 200);
+
+    const html = await response.text();
+    const numbers = [
+      ...html.matchAll(/href="https:\/\/wa\.me\/(\d+)\?text=/g),
+    ].map((match) => match[1]);
+
+    assert.ok(numbers.length > 0, `${pathname} should include a WhatsApp link`);
+    assert.deepEqual(
+      [...new Set(numbers)],
+      ["8619819741283"],
+      `${pathname} should only link to Lucy's WhatsApp`,
+    );
+    assert.match(html, /Hello%20Lucy/);
+  }
 });
