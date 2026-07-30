@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { whatsappHref } from "../lib/contact";
 
 export function CtaBand() {
@@ -16,11 +15,8 @@ export function CtaBand() {
             target="_blank"
             rel="noreferrer"
           >
-            WhatsApp Kevin
+            WhatsApp
           </a>
-          <Link className="button button-ghost-light" href="/contact">
-            Send an RFQ
-          </Link>
         </div>
       </div>
     </section>

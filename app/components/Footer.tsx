@@ -25,7 +25,6 @@ export function Footer() {
         <div>
           <p className="footer-heading">Contact</p>
           <div className="footer-links">
-            <span>{contact.name}</span>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
             <a href={whatsappHref()} target="_blank" rel="noreferrer">
               WhatsApp {contact.whatsappDisplay}

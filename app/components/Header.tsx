@@ -49,7 +49,7 @@ export function Header() {
                 target="_blank"
                 rel="noreferrer"
               >
-                WhatsApp Kevin
+                WhatsApp
               </a>
             </nav>
           </details>
